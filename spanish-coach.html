@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>مدرّبك الشخصي للإسبانية 🇪🇸</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(150deg, #003060, #001428 60%, #003060);
+    min-height: 100vh;
+    color: #fff;
+    direction: rtl;
+  }
+  /* Header */
+  .header {
+    background: linear-gradient(100deg, #055c9d, #0e86d4);
+    padding: 18px 16px 14px;
+    border-bottom: 3px solid #68bbe3;
+    box-shadow: 0 4px 24px rgba(14,134,212,0.4);
+  }
+  .header-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .header h1 { font-size: 20px; font-weight: 800; }
+  .header p  { font-size: 11px; color: #68bbe3; margin-top: 3px; }
+  .days { display: flex; gap: 6px; flex-wrap: wrap; }
+  .day-btn {
+    padding: 5px 12px; border-radius: 18px; border: 2px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.07); color: #fff; font-size: 11px; cursor: pointer;
+    font-family: inherit;
+  }
+  .day-btn.active { border-color: #f0b429; background: #f0b429; color: #003060; font-weight: 800; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; background: rgba(255,255,255,0.04); border-radius: 11px; padding: 4px; }
+  .tab-btn {
+    flex: 1; padding: 9px 3px; border-radius: 8px; border: none;
+    background: transparent; color: #94a3b8; font-size: 11px; cursor: pointer;
+    font-family: inherit; transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #0e86d4, #055c9d);
+    color: #fff; font-weight: 700;
+    box-shadow: 0 3px 10px rgba(14,134,212,0.35);
+  }
+
+  /* Coach bubble */
+  .coach { background: rgba(14,134,212,0.1); border: 1px solid rgba(104,187,227,0.28); border-radius: 13px; padding: 13px 15px; display: flex; gap: 12px; }
+  .coach-name { font-weight: 700; color: #68bbe3; font-size: 13px; margin-bottom: 5px; }
+  .coach p { font-size: 13px; line-height: 1.7; color: #c8e6f5; }
+
+  /* Cards grid */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 11px; padding: 11px 10px;
+    transition: all 0.25s;
+  }
+  .card.flipped { background: rgba(14,134,212,0.13); border-color: #0e86d4; }
+  .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+  .card-num { font-size: 10px; color: #68bbe3; font-weight: 700; }
+  .card-es { font-weight: 800; color: #fff; font-size: 13px; direction: ltr; line-height: 1.35; margin-bottom: 7px; }
+  .card-ar { color: #68bbe3; font-size: 12px; margin-bottom: 3px; }
+  .card-tip { color: #f0b429; font-size: 11px; }
+  .flip-btn {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px; color: #94a3b8; font-size: 11px; padding: 4px 8px;
+    cursor: pointer; width: 100%; font-family: inherit;
+  }
+
+  /* Speak button */
+  .speak-btn {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid rgba(104,187,227,0.5);
+    background: rgba(14,134,212,0.18); color: #68bbe3;
+    font-size: 13px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.2s; font-family: inherit;
+  }
+  .speak-btn.active { border-color: #f0b429; background: rgba(240,180,41,0.25); color: #f0b429; }
+  .speak-btn.sm { width: 23px; height: 23px; font-size: 11px; }
+  .speak-btn.lg { width: 30px; height: 30px; font-size: 14px; }
+
+  /* Vocab */
+  .cat-tabs { display: flex; gap: 7px; margin-bottom: 12px; }
+  .cat-btn { flex: 1; padding: 9px 5px; border-radius: 9px; border: 2px solid transparent; background: rgba(255,255,255,0.05); color: #94a3b8; font-weight: 700; font-size: 12px; cursor: pointer; font-family: inherit; }
+  .cat-btn.active-work { border-color: #0e86d4; background: rgba(14,134,212,0.13); color: #0e86d4; }
+  .cat-btn.active-relations { border-color: #8b5cf6; background: rgba(139,92,246,0.13); color: #8b5cf6; }
+  .cat-btn.active-travel { border-color: #22c55e; background: rgba(34,197,94,0.13); color: #22c55e; }
+  .vocab-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 11px; padding: 12px 13px; margin-bottom: 9px; }
+  .vocab-top { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; }
+  .vocab-num { background: linear-gradient(135deg,#0e86d4,#055c9d); border-radius: 7px; width: 27px; height: 27px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+  .vocab-word { font-weight: 800; font-size: 16px; color: #68bbe3; direction: ltr; }
+  .vocab-ar { color: #f0b429; font-size: 13px; font-weight: 700; }
+  .vocab-ex { display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.04); border-radius: 7px; padding: 7px 10px; }
+  .vocab-ex p { flex: 1; font-size: 12px; color: #94a3b8; direction: ltr; font-style: italic; margin: 0; }
+
+  /* Grammar */
+  .grammar-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; overflow: hidden; margin-bottom: 9px; }
+  .grammar-head { padding: 13px; display: flex; align-items: center; gap: 9px; cursor: pointer; }
+  .grammar-head:hover { background: rgba(14,134,212,0.08); }
+  .grammar-head.open { background: rgba(14,134,212,0.11); border-bottom: 1px solid rgba(14,134,212,0.3); }
+  .grammar-title { font-weight: 700; font-size: 13px; }
+  .grammar-forms { font-size: 10px; color: #94a3b8; direction: ltr; margin-top: 2px; }
+  .grammar-arrow { color: #0e86d4; margin-right: auto; transition: transform 0.3s; font-size: 16px; }
+  .grammar-arrow.open { transform: rotate(180deg); }
+  .grammar-body { padding: 0 13px 13px; }
+  .grammar-rule { background: rgba(240,180,41,0.09); border: 1px solid rgba(240,180,41,0.2); border-radius: 8px; padding: 9px 11px; margin-bottom: 9px; font-size: 13px; color: #fde68a; line-height: 1.6; }
+  .example-row { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 9px 11px; margin-bottom: 7px; }
+  .ex-num { background: #0e86d4; color: #fff; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; flex-shrink: 0; }
+  .ex-es { font-weight: 700; color: #68bbe3; font-size: 13px; direction: ltr; }
+  .ex-ar { color: #94a3b8; font-size: 11px; margin-top: 2px; }
+
+  /* Conversation */
+  .conv-wrap { background: rgba(255,255,255,0.04); border: 1px solid rgba(104,187,227,0.18); border-radius: 13px; padding: 13px; margin-bottom: 12px; }
+  .conv-btn-row { display: flex; gap: 7px; margin-bottom: 12px; }
+  .conv-start { flex: 1; padding: 10px; background: linear-gradient(135deg,#0e86d4,#055c9d); border: none; border-radius: 8px; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .conv-reset { padding: 10px 13px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #94a3b8; cursor: pointer; font-size: 12px; font-family: inherit; }
+  .bubble-wrap { display: flex; gap: 7px; align-items: flex-end; margin-bottom: 7px; animation: fadeIn 0.3s ease; }
+  .bubble-wrap.me { flex-direction: row-reverse; }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+  .avatar.coach { background: linear-gradient(135deg,#0e86d4,#055c9d); }
+  .avatar.me { background: linear-gradient(135deg,#f0b429,#f59e0b); }
+  .bubble { max-width: 72%; border-radius: 10px; padding: 8px 11px; }
+  .bubble.coach-b { background: rgba(14,134,212,0.11); border: 1px solid rgba(14,134,212,0.22); }
+  .bubble.me-b { background: rgba(240,180,41,0.11); border: 1px solid rgba(240,180,41,0.22); }
+  .bubble-inner { display: flex; align-items: center; gap: 6px; }
+  .bubble-text { font-weight: 700; font-size: 12px; direction: ltr; flex: 1; }
+  .bubble-ar { font-size: 11px; color: #94a3b8; margin-top: 3px; }
+  .conv-script { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 11px; padding: 12px; }
+  .script-row { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; padding: 7px 9px; background: rgba(255,255,255,0.03); border-radius: 7px; }
+  .script-who { font-size: 10px; font-weight: 800; min-width: 44px; flex-shrink: 0; }
+  .script-es { font-size: 12px; direction: ltr; display: block; }
+  .script-ar { font-size: 11px; color: #94a3b8; }
+
+  /* Quiz */
+  .progress-bar { height: 4px; background: rgba(255,255,255,0.09); border-radius: 4px; margin-bottom: 16px; }
+  .progress-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg,#0e86d4,#68bbe3); transition: width 0.4s; }
+  .question-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 17px 13px; margin-bottom: 13px; font-weight: 700; font-size: 15px; line-height: 1.6; }
+  .option-btn { width: 100%; padding: 12px 13px; border-radius: 9px; border: 2px solid rgba(255,255,255,0.09); background: rgba(255,255,255,0.05); color: #fff; font-weight: 500; font-size: 13px; text-align: left; direction: ltr; cursor: pointer; transition: all 0.2s; margin-bottom: 8px; font-family: inherit; }
+  .option-btn.correct { border-color: #22c55e; background: rgba(34,197,94,0.14); color: #86efac; font-weight: 700; }
+  .option-btn.wrong   { border-color: #ef4444; background: rgba(239,68,68,0.14); color: #fca5a5; }
+  .explain { border-radius: 8px; padding: 10px 12px; margin-bottom: 11px; font-size: 13px; }
+  .explain.ok  { background: rgba(34,197,94,0.09); border: 1px solid #22c55e; color: #86efac; }
+  .explain.bad { background: rgba(239,68,68,0.09); border: 1px solid #ef4444; color: #fca5a5; }
+  .next-btn { width: 100%; padding: 12px; background: linear-gradient(135deg,#0e86d4,#055c9d); border: none; border-radius: 9px; color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .score-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px; margin-bottom: 18px; }
+  .score-card { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 11px; border: 1px solid rgba(255,255,255,0.07); text-align: center; }
+  .score-val { font-size: 20px; font-weight: 800; }
+  .score-lbl { font-size: 11px; color: #94a3b8; margin-top: 3px; }
+
+  /* Misc */
+  .section-title { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
+  .section-sub   { font-size: 12px; color: #68bbe3; opacity: 0.85; margin-bottom: 14px; }
+  .tip-box { margin-top: 13px; padding: 10px 13px; background: rgba(240,180,41,0.07); border: 1px solid rgba(240,180,41,0.22); border-radius: 9px; font-size: 13px; color: #f0b429; }
+  .hidden { display: none; }
+  .success-box { margin-top: 10px; padding: 11px; background: rgba(34,197,94,0.09); border: 1px solid rgba(34,197,94,0.28); border-radius: 8px; color: #86efac; font-size: 13px; text-align: center; }
+  .hint-box { text-align: center; color: #94a3b8; font-size: 12px; padding: 14px 0 2px; }
+  .locked { max-width: 800px; margin: 40px auto; padding: 0 14px; text-align: center; }
+  .container { max-width: 800px; margin: 0 auto; padding: 14px 14px 40px; }
+  .mb14 { margin-bottom: 14px; }
+  .mb12 { margin-bottom: 12px; }
+  .row  { display: flex; align-items: center; gap: 8px; }
+  .flex1 { flex: 1; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+  /* no-tts warning */
+  #no-tts { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); border-radius: 9px; padding: 10px 13px; margin-bottom: 14px; font-size: 13px; color: #fca5a5; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HEADER ═══════════════════════════════════ -->
+<div class="header">
+  <div style="max-width:800px;margin:0 auto">
+    <div class="header-top">
+      <span style="font-size:30px">🇪🇸</span>
+      <div>
+        <h1>مدرّبك الشخصي للإسبانية</h1>
+        <p>خطة انغماس 7 أيام · اضغط 🔊 على أي جملة لسماع النطق الصحيح</p>
+      </div>
+    </div>
+    <div class="days">
+      <button class="day-btn active" onclick="setDay(1)">📍 اليوم 1</button>
+      <button class="day-btn" onclick="setDay(2)">🔒 2</button>
+      <button class="day-btn" onclick="setDay(3)">🔒 3</button>
+      <button class="day-btn" onclick="setDay(4)">🔒 4</button>
+      <button class="day-btn" onclick="setDay(5)">🔒 5</button>
+      <button class="day-btn" onclick="setDay(6)">🔒 6</button>
+      <button class="day-btn" onclick="setDay(7)">🔒 7</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════ DAY 1 CONTENT ══════════════════════════════ -->
+<div id="day1">
+<div class="container">
+
+  <!-- No TTS warning (hidden by default, shown if TTS unsupported) -->
+  <div id="no-tts" class="hidden">
+    ⚠️ متصفحك لا يدعم ميزة النطق. جرّب Chrome أو Edge للحصول على أفضل تجربة.
+  </div>
+
+  <!-- Coach bubble -->
+  <div class="coach mb14">
+    <span style="font-size:34px;flex-shrink:0">👨‍🏫</span>
+    <div>
+      <div class="coach-name">كارلوس — مدرّبك</div>
+      <p>¡Hola Mahmoud! اضغط أي زر <strong style="color:#f0b429">🔊</strong> وستسمع النطق الإسباني الصحيح فوراً. اسمع → كرّر → احفظ. <strong style="color:#f0b429">¡Vamos!</strong></p>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs mb14">
+    <button class="tab-btn active" onclick="switchTab('phrases')">💬 العبارات</button>
+    <button class="tab-btn" onclick="switchTab('vocab')">📚 المفردات</button>
+    <button class="tab-btn" onclick="switchTab('grammar')">⚙️ القواعد</button>
+    <button class="tab-btn" onclick="switchTab('conversation')">🎙️ محادثة</button>
+    <button class="tab-btn" onclick="switchTab('quiz')">🏆 اختبار</button>
+  </div>
+
+  <!-- ══ PHRASES ══ -->
+  <div id="tab-phrases">
+    <div class="section-title">💬 20 عبارة أساسية</div>
+    <div class="section-sub">اضغط 🔊 لسماع النطق · اضغط الكارت للمعنى</div>
+    <div class="grid2" id="phrases-grid"></div>
+    <div class="tip-box">💡 <strong>تقنية التدريب:</strong> اسمع 🔊 أولاً، كرّر بصوتك، ثم اقلب الكارت.</div>
+  </div>
+
+  <!-- ══ VOCAB ══ -->
+  <div id="tab-vocab" class="hidden">
+    <div class="section-title">📚 15 كلمة بالموضوع</div>
+    <div class="section-sub">اضغط 🔊 على الكلمة ثم على جملة المثال</div>
+    <div class="cat-tabs">
+      <button class="cat-btn active-work" onclick="switchCat('work')">💼 العمل</button>
+      <button class="cat-btn" onclick="switchCat('relations')">🤝 العلاقات</button>
+      <button class="cat-btn" onclick="switchCat('travel')">✈️ السفر</button>
+    </div>
+    <div id="vocab-list"></div>
+  </div>
+
+  <!-- ══ GRAMMAR ══ -->
+  <div id="tab-grammar" class="hidden">
+    <div class="section-title">⚙️ 5 قواعد نحوية</div>
+    <div class="section-sub">اضغط 🔊 على كل مثال وكرّره بصوتك</div>
+    <div id="grammar-list"></div>
+  </div>
+
+  <!-- ══ CONVERSATION ══ -->
+  <div id="tab-conversation" class="hidden">
+    <div class="section-title">🎙️ محادثة مع كارلوس</div>
+    <div class="section-sub">اضغط 🔊 على أي جملة ثم كرّرها</div>
+    <div class="conv-wrap">
+      <p style="font-size:12px;color:#68bbe3;margin-bottom:10px">📋 <strong>السيناريو:</strong> أول لقاء بينك وكارلوس المهندس الإسباني في مكتبك بالرياض.</p>
+      <div class="conv-btn-row">
+        <button class="conv-start" id="conv-start-btn" onclick="startConv()">▶️ ابدأ المحادثة</button>
+        <button class="conv-reset" onclick="resetConv()">↺</button>
+      </div>
+      <div id="conv-bubbles"></div>
+      <div class="hint-box" id="conv-hint">اضغط "ابدأ المحادثة" لعرض الحوار ↑</div>
+      <div class="success-box hidden" id="conv-done">✅ الآن اضغط 🔊 على كل جملة وكرّرها بصوتك!</div>
+    </div>
+    <div class="conv-script">
+      <p style="font-weight:700;color:#68bbe3;font-size:12px;margin-bottom:9px">📝 النص الكامل + النطق:</p>
+      <div id="conv-script-list"></div>
+    </div>
+  </div>
+
+  <!-- ══ QUIZ ══ -->
+  <div id="tab-quiz" class="hidden">
+    <div class="section-title">🏆 اختبار اليوم الأول</div>
+    <div class="section-sub">7 أسئلة تشمل كل الأقسام</div>
+    <div id="quiz-area"></div>
+  </div>
+
+</div><!-- /container -->
+</div><!-- /day1 -->
+
+<!-- Locked days -->
+<div id="day-locked" class="locked hidden">
+  <div style="font-size:56px">🔒</div>
+  <h2 style="color:#68bbe3;margin-top:12px">اليوم <span id="locked-num"></span> — قريباً</h2>
+  <p style="color:#94a3b8;max-width:290px;margin:6px auto 14px;font-size:13px">أكمل اليوم الأول وأجتاز الاختبار بنتيجة 5/7.</p>
+  <button onclick="setDay(1)" style="padding:10px 22px;background:linear-gradient(135deg,#0e86d4,#055c9d);border:none;border-radius:9px;color:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">← العودة لليوم الأول</button>
+</div>
+
+<script>
+// ═══════════════════════════ DATA ═══════════════════════════════════════════
+const phrases = [
+  {es:"¡Buenos días!",          ar:"صباح الخير!",                 tip:"تُقال حتى الظهر فقط"},
+  {es:"¿Cómo estás?",           ar:"كيف حالك؟",                   tip:"غير رسمية — للأصدقاء"},
+  {es:"¿Cómo está usted?",      ar:"كيف حالك؟ (رسمية)",           tip:"للمدراء والغرباء"},
+  {es:"Mucho gusto.",           ar:"تشرفت بمعرفتك.",              tip:"أول لقاء دائماً"},
+  {es:"¿De dónde eres?",        ar:"من أين أنت؟",                 tip:"es = غير رسمي"},
+  {es:"Soy de Egipto.",         ar:"أنا من مصر.",                 tip:"عرّف عن نفسك"},
+  {es:"¿Hablas inglés?",        ar:"هل تتحدث الإنجليزية؟",       tip:"نجاة سريعة 😄"},
+  {es:"No entiendo.",           ar:"لا أفهم.",                    tip:"قلها بثقة، ليست هزيمة"},
+  {es:"¿Puedes repetir?",       ar:"هل يمكنك الإعادة؟",           tip:"أكثر تعبير تستخدمه"},
+  {es:"Más despacio, por favor.",ar:"ببطء أكثر من فضلك.",         tip:"طبيعي تقولها للجميع"},
+  {es:"¿Cuánto cuesta?",        ar:"بكم هذا؟",                   tip:"أهم جملة في التسوق"},
+  {es:"La cuenta, por favor.",  ar:"الحساب من فضلك.",             tip:"في المطاعم دائماً"},
+  {es:"¿Dónde está el baño?",   ar:"أين الحمام؟",                 tip:"ضرورة قصوى 😅"},
+  {es:"Estoy perdido.",         ar:"أنا تائه.",                   tip:"-o للذكر، -a للأنثى"},
+  {es:"¿Me puede ayudar?",      ar:"هل يمكنك مساعدتي؟",          tip:"رسمية ومحترمة"},
+  {es:"Tengo una reunión.",     ar:"لدي اجتماع.",                 tip:"أساسية في العمل"},
+  {es:"¿A qué hora?",           ar:"في أي وقت؟",                  tip:"للمواعيد والجداول"},
+  {es:"¡Hasta luego!",          ar:"إلى اللقاء!",                 tip:"أكثر من وداع"},
+  {es:"¡Buen trabajo!",         ar:"عمل رائع!",                   tip:"تحفيز الزملاء"},
+  {es:"Lo siento mucho.",       ar:"آسف جداً.",                   tip:"صادقة وعميقة"},
+];
+
+const vocabulary = {
+  work:[
+    {es:"el proyecto",      ar:"المشروع",         ex:"El proyecto BIM es complejo."},
+    {es:"la reunión",       ar:"الاجتماع",         ex:"La reunión es a las diez."},
+    {es:"el cliente",       ar:"العميل",           ex:"El cliente quiere cambios."},
+    {es:"el plazo",         ar:"الموعد النهائي",   ex:"El plazo es mañana."},
+    {es:"el informe",       ar:"التقرير",          ex:"El informe está listo."},
+  ],
+  relations:[
+    {es:"el colega",  ar:"الزميل",  ex:"Mi colega habla español."},
+    {es:"el jefe",    ar:"المدير",  ex:"Mi jefe es muy exigente."},
+    {es:"el amigo",   ar:"الصديق", ex:"Tengo un amigo en Madrid."},
+    {es:"la familia", ar:"العائلة", ex:"Mi familia vive en Egipto."},
+    {es:"el socio",   ar:"الشريك", ex:"Mi socio es ingeniero también."},
+  ],
+  travel:[
+    {es:"el aeropuerto", ar:"المطار",         ex:"El aeropuerto está lejos."},
+    {es:"el hotel",      ar:"الفندق",         ex:"El hotel es muy cómodo."},
+    {es:"el pasaporte",  ar:"جواز السفر",     ex:"¿Tienes tu pasaporte?"},
+    {es:"la maleta",     ar:"الحقيبة",        ex:"Mi maleta es pesada."},
+    {es:"el vuelo",      ar:"الرحلة الجوية", ex:"El vuelo sale a las seis."},
+  ],
+};
+
+const grammar = [
+  {title:"الفعل SER — الهوية الثابتة", icon:"🏛️",
+   rule:"يُستخدم SER للصفات الثابتة: المهنة، الجنسية، الشخصية. SER = DNA.",
+   forms:"Soy / Eres / Es / Somos / Sois / Son",
+   examples:[
+     {es:"Soy ingeniero BIM.",               ar:"أنا مهندس بيم."},
+     {es:"Él es español, ella es egipcia.",  ar:"هو إسباني، هي مصرية."},
+     {es:"Nosotros somos arquitectos.",      ar:"نحن معماريون."},
+  ]},
+  {title:"الفعل ESTAR — الحالة المؤقتة", icon:"🌡️",
+   rule:"ESTAR للمشاعر والأحوال المتغيرة والمواقع. ESTAR = PLACE & CONDITION.",
+   forms:"Estoy / Estás / Está / Estamos / Estáis / Están",
+   examples:[
+     {es:"Estoy cansado hoy.",          ar:"أنا متعب اليوم."},
+     {es:"El cliente está en Madrid.",  ar:"العميل في مدريد."},
+     {es:"¿Cómo estás? Estoy bien.",   ar:"كيف حالك؟ أنا بخير."},
+  ]},
+  {title:"المضارع — أفعال -AR", icon:"⚙️",
+   rule:"احذف -AR وأضف: -o, -as, -a, -amos, -áis, -an",
+   forms:"hablo / hablas / habla / hablamos / habláis / hablan",
+   examples:[
+     {es:"Yo trabajo en Riyadh.",       ar:"أنا أعمل في الرياض."},
+     {es:"Tú hablas muy bien.",         ar:"أنت تتحدث بشكل رائع."},
+     {es:"Nosotros usamos Revit.",      ar:"نحن نستخدم ريفيت."},
+  ]},
+  {title:"TENER — لديّ / أملك", icon:"💼",
+   rule:"Tengo que + infinitivo = يجب عليّ. من أكثر الأفعال استخداماً.",
+   forms:"Tengo / Tienes / Tiene / Tenemos / Tenéis / Tienen",
+   examples:[
+     {es:"Tengo una reunión a las tres.",     ar:"لدي اجتماع الساعة الثالثة."},
+     {es:"Tengo que entregar el informe.",    ar:"يجب أن أسلّم التقرير."},
+     {es:"¿Tienes experiencia en BIM?",      ar:"هل لديك خبرة في بيم؟"},
+  ]},
+  {title:"أدوات الاستفهام", icon:"❓",
+   rule:"دائماً مع علامة ¿ في البداية وتشكيل على حرف الاستفهام.",
+   forms:"¿Qué? / ¿Dónde? / ¿Cuándo? / ¿Cómo? / ¿Por qué? / ¿Cuánto?",
+   examples:[
+     {es:"¿Qué haces en tu trabajo?",         ar:"ماذا تفعل في عملك؟"},
+     {es:"¿Dónde está la oficina?",           ar:"أين المكتب؟"},
+     {es:"¿Cuándo es la próxima reunión?",    ar:"متى الاجتماع القادم؟"},
+  ]},
+];
+
+const conv = [
+  {who:"C", text:"¡Hola Mahmoud! ¿Cómo estás hoy?",                         ar:"مرحباً محمود! كيف حالك اليوم؟",   p:3},
+  {who:"T", text:"¡Hola! Estoy bien, gracias. ¿Y tú?",                       ar:"مرحباً! أنا بخير، شكراً. وأنت؟", p:3},
+  {who:"C", text:"¡Muy bien! Soy Carlos, tu nuevo colega. ¿De dónde eres?",  ar:"أنا كارلوس، زميلك الجديد.",     p:4},
+  {who:"T", text:"Soy de Egipto, pero ahora trabajo en Arabia Saudita.",      ar:"أنا من مصر، أعمل في المملكة.",  p:4},
+  {who:"C", text:"¡Interesante! ¿Qué haces exactamente?",                    ar:"ماذا تفعل بالضبط؟",              p:3},
+  {who:"T", text:"Soy ingeniero BIM. Trabajo en proyectos de infraestructura.",ar:"أنا مهندس بيم.",               p:4},
+  {who:"C", text:"¡Qué bien! ¿Hablas español desde hace mucho tiempo?",       ar:"هل تتحدث الإسبانية منذ وقت؟",  p:4},
+  {who:"T", text:"No, estoy aprendiendo ahora. Es un idioma muy bonito.",      ar:"لا، أنا أتعلم الآن.",          p:4},
+  {who:"C", text:"¡Perfecto! ¿Tienes tiempo mañana para una reunión?",        ar:"هل لديك وقت غداً لاجتماع؟",    p:4},
+  {who:"T", text:"Sí, tengo tiempo a las diez. ¡Hasta luego, Carlos!",        ar:"نعم الساعة العاشرة. إلى اللقاء!",p:3},
+];
+
+const quiz = [
+  {q:"ترجم: 'لدي اجتماع الساعة الثالثة'",
+   opts:["Tengo una reunión a las tres.","Estoy una reunión a las tres.","Soy reunión a las tres.","Tengo reunión a las cuatro."],
+   a:0, ex:"TENGO + una reunión + a las tres"},
+  {q:"أي جملة صحيحة للتعبير عن الجنسية؟",
+   opts:["Estoy de Egipto.","Soy de Egipto.","Tengo Egipto.","Hablo Egipto."],
+   a:1, ex:"الجنسية = SER. دائماً 'Soy de + البلد'"},
+  {q:"ما معنى 'el plazo' في العمل؟",
+   opts:["الاجتماع","التقرير","الموعد النهائي","العميل"],
+   a:2, ex:"el plazo = الـ Deadline."},
+  {q:"كيف تطلب من شخص يتحدث ببطء أكثر؟",
+   opts:["¿Puedes repetir?","No entiendo.","Más despacio, por favor.","¿Hablas inglés?"],
+   a:2, ex:"Más despacio = ببطء أكثر"},
+  {q:"أكمل: 'Nosotros ___ arquitectos.'",
+   opts:["estamos","somos","tenemos","hablamos"],
+   a:1, ex:"المهنة = SER. nosotros → somos"},
+  {q:"ما الكلمة الإسبانية لـ 'جواز السفر'؟",
+   opts:["la maleta","el vuelo","el aeropuerto","el pasaporte"],
+   a:3, ex:"el pasaporte"},
+  {q:"كيف تقول 'تشرفت بمعرفتك'؟",
+   opts:["¡Hasta luego!","¡Buen trabajo!","Mucho gusto.","Lo siento."],
+   a:2, ex:"Mucho gusto — تُقال في أول لقاء"},
+];
+
+// ═══════════════════════════ TTS ════════════════════════════════════════════
+let currentUtter = null;
+let activeSpeakBtn = null;
+
+function speak(text, btn) {
+  if (!('speechSynthesis' in window)) {
+    document.getElementById('no-tts').classList.remove('hidden');
+    return;
+  }
+  // Stop if same button pressed again
+  if (activeSpeakBtn === btn) {
+    window.speechSynthesis.cancel();
+    resetSpeakBtn(btn);
+    activeSpeakBtn = null;
+    return;
+  }
+  // Stop previous
+  window.speechSynthesis.cancel();
+  if (activeSpeakBtn) resetSpeakBtn(activeSpeakBtn);
+
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'es-ES';
+  utter.rate = 0.85;
+  utter.pitch = 1;
+
+  // Pick best Spanish voice
+  const voices = window.speechSynthesis.getVoices();
+  const esVoice = voices.find(v => v.lang === 'es-ES') ||
+                  voices.find(v => v.lang.startsWith('es'));
+  if (esVoice) utter.voice = esVoice;
+
+  utter.onstart = () => {
+    activeSpeakBtn = btn;
+    btn.classList.add('active');
+    btn.textContent = '⏹';
+  };
+  utter.onend = utter.onerror = () => {
+    resetSpeakBtn(btn);
+    activeSpeakBtn = null;
+  };
+
+  currentUtter = utter;
+  window.speechSynthesis.speak(utter);
+}
+
+function resetSpeakBtn(btn) {
+  btn.classList.remove('active');
+  btn.textContent = '🔊';
+}
+
+function makeSpeakBtn(text, extraClass='') {
+  return `<button class="speak-btn ${extraClass}" onclick="speak('${text.replace(/'/g,"\\'")}', this)">🔊</button>`;
+}
+
+// Ensure voices loaded
+window.speechSynthesis && window.speechSynthesis.getVoices();
+if (window.speechSynthesis) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+// ═══════════════════════════ TABS ═══════════════════════════════════════════
+const allTabs = ['phrases','vocab','grammar','conversation','quiz'];
+
+function switchTab(name) {
+  allTabs.forEach(t => {
+    document.getElementById('tab-'+t).classList.add('hidden');
+  });
+  document.getElementById('tab-'+name).classList.remove('hidden');
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', allTabs[i] === name);
+  });
+}
+
+function setDay(d) {
+  document.querySelectorAll('.day-btn').forEach((btn,i) => {
+    btn.classList.toggle('active', i+1 === d);
+  });
+  document.getElementById('day1').classList.toggle('hidden', d !== 1);
+  document.getElementById('day-locked').classList.toggle('hidden', d === 1);
+  if (d !== 1) document.getElementById('locked-num').textContent = d;
+}
+
+// ═══════════════════════════ PHRASES ════════════════════════════════════════
+const flipped = {};
+
+function buildPhrases() {
+  const grid = document.getElementById('phrases-grid');
+  grid.innerHTML = phrases.map((p, i) => `
+    <div class="card" id="card-${i}">
+      <div class="card-top">
+        <span class="card-num">#${i+1}</span>
+        ${makeSpeakBtn(p.es)}
+      </div>
+      <div class="card-es">${p.es}</div>
+      <button class="flip-btn" onclick="flipCard(${i})">👆 المعنى</button>
+    </div>
+  `).join('');
+}
+
+function flipCard(i) {
+  flipped[i] = true;
+  const card = document.getElementById('card-'+i);
+  card.classList.add('flipped');
+  const p = phrases[i];
+  card.innerHTML = `
+    <div class="card-top">
+      <span class="card-num">#${i+1}</span>
+      ${makeSpeakBtn(p.es)}
+    </div>
+    <div class="card-es">${p.es}</div>
+    <div class="card-ar">${p.ar}</div>
+    <div class="card-tip">💡 ${p.tip}</div>
+  `;
+}
+
+// ═══════════════════════════ VOCAB ══════════════════════════════════════════
+let currentCat = 'work';
+
+function buildVocab(cat) {
+  currentCat = cat;
+  const list = document.getElementById('vocab-list');
+  list.innerHTML = vocabulary[cat].map((v, i) => `
+    <div class="vocab-item">
+      <div class="vocab-top">
+        <div class="vocab-num">${i+1}</div>
+        <div class="flex1">
+          <span class="vocab-word">${v.es}</span>
+          <span class="vocab-ar"> = ${v.ar}</span>
+        </div>
+        ${makeSpeakBtn(v.es, 'lg')}
+      </div>
+      <div class="vocab-ex">
+        <p>"${v.ex}"</p>
+        ${makeSpeakBtn(v.ex, 'sm')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function switchCat(cat) {
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.className = 'cat-btn';
+  });
+  const idx = ['work','relations','travel'].indexOf(cat);
+  document.querySelectorAll('.cat-btn')[idx].classList.add('active-'+cat);
+  buildVocab(cat);
+}
+
+// ═══════════════════════════ GRAMMAR ════════════════════════════════════════
+let openGrammar = null;
+
+function buildGrammar() {
+  const list = document.getElementById('grammar-list');
+  list.innerHTML = grammar.map((g, i) => `
+    <div class="grammar-item">
+      <div class="grammar-head" onclick="toggleGrammar(${i})" id="ghead-${i}">
+        <span style="font-size:22px">${g.icon}</span>
+        <div class="flex1">
+          <div class="grammar-title">${g.title}</div>
+          <div class="grammar-forms">${g.forms}</div>
+        </div>
+        <span class="grammar-arrow" id="garrow-${i}">▾</span>
+      </div>
+      <div class="grammar-body hidden" id="gbody-${i}">
+        <div class="grammar-rule">📌 ${g.rule}</div>
+        ${g.examples.map((ex, j) => `
+          <div class="example-row">
+            <div class="ex-num">${j+1}</div>
+            <div class="flex1">
+              <div class="ex-es">${ex.es}</div>
+              <div class="ex-ar">${ex.ar}</div>
+            </div>
+            ${makeSpeakBtn(ex.es, 'sm')}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleGrammar(i) {
+  const body  = document.getElementById('gbody-'+i);
+  const arrow = document.getElementById('garrow-'+i);
+  const head  = document.getElementById('ghead-'+i);
+  const isOpen = !body.classList.contains('hidden');
+  // close all
+  grammar.forEach((_,j) => {
+    document.getElementById('gbody-'+j).classList.add('hidden');
+    document.getElementById('garrow-'+j).classList.remove('open');
+    document.getElementById('ghead-'+j).classList.remove('open');
+  });
+  if (!isOpen) {
+    body.classList.remove('hidden');
+    arrow.classList.add('open');
+    head.classList.add('open');
+  }
+}
+
+// ═══════════════════════════ CONVERSATION ═══════════════════════════════════
+let convStep = 0;
+let convTimer = null;
+let convRunning = false;
+
+function buildConvScript() {
+  const list = document.getElementById('conv-script-list');
+  list.innerHTML = conv.map(line => `
+    <div class="script-row">
+      <span class="script-who" style="color:${line.who==='T'?'#f0b429':'#0e86d4'}">${line.who==='T'?'أنت:':'كارلوس:'}</span>
+      <div class="flex1">
+        <span class="script-es">${line.text}</span>
+        <span class="script-ar">${line.ar}</span>
+      </div>
+      ${makeSpeakBtn(line.text, 'sm')}
+    </div>
+  `).join('');
+}
+
+function startConv() {
+  resetConv();
+  convRunning = true;
+  document.getElementById('conv-start-btn').textContent = '⏳ جارٍ...';
+  document.getElementById('conv-start-btn').disabled = true;
+  document.getElementById('conv-hint').classList.add('hidden');
+  showNextBubble();
+}
+
+function showNextBubble() {
+  if (convStep >= conv.length) {
+    convRunning = false;
+    document.getElementById('conv-start-btn').textContent = '🔄 إعادة';
+    document.getElementById('conv-start-btn').disabled = false;
+    document.getElementById('conv-done').classList.remove('hidden');
+    return;
+  }
+  const line = conv[convStep];
+  const me = line.who === 'T';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble-wrap' + (me ? ' me' : '');
+  bubble.innerHTML = `
+    <div class="avatar ${me?'me':'coach'}">${me?'👤':'👨‍🏫'}</div>
+    <div class="bubble ${me?'me-b':'coach-b'}">
+      <div class="bubble-inner">
+        <span class="bubble-text">${line.text}</span>
+        ${makeSpeakBtn(line.text, 'sm')}
+      </div>
+      <div class="bubble-ar">${line.ar}</div>
+    </div>
+  `;
+  document.getElementById('conv-bubbles').appendChild(bubble);
+  convStep++;
+  convTimer = setTimeout(showNextBubble, line.p * 1000);
+}
+
+function resetConv() {
+  clearTimeout(convTimer);
+  convStep = 0;
+  convRunning = false;
+  document.getElementById('conv-bubbles').innerHTML = '';
+  document.getElementById('conv-hint').classList.remove('hidden');
+  document.getElementById('conv-done').classList.add('hidden');
+  document.getElementById('conv-start-btn').textContent = '▶️ ابدأ المحادثة';
+  document.getElementById('conv-start-btn').disabled = false;
+}
+
+// ═══════════════════════════ QUIZ ═══════════════════════════════════════════
+let qi = 0, score = 0, answered = false;
+
+function buildQuiz() { renderQuestion(); }
+
+function renderQuestion() {
+  const area = document.getElementById('quiz-area');
+  if (qi >= quiz.length) { showResult(); return; }
+  const q = quiz[qi];
+  area.innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:9px;font-size:13px">
+      <span style="color:#94a3b8">السؤال ${qi+1} من ${quiz.length}</span>
+      <span style="color:#f0b429;font-weight:700">✅ ${score} نقطة</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width:${(qi/quiz.length)*100}%"></div>
+    </div>
+    <div class="question-box">${q.q}</div>
+    ${q.opts.map((opt,i) => `
+      <button class="option-btn" id="opt-${i}" onclick="answerQ(${i})">
+        ${['A','B','C','D'][i]}. ${opt}
+      </button>
+    `).join('')}
+    <div id="explain" class="explain hidden"></div>
+    <button class="next-btn hidden" id="next-btn" onclick="nextQ()">
+      ${qi+1>=quiz.length?'🏁 انظر نتيجتك':'السؤال التالي ←'}
+    </button>
+  `;
+  answered = false;
+}
+
+function answerQ(i) {
+  if (answered) return;
+  answered = true;
+  const q = quiz[qi];
+  if (i === q.a) score++;
+  document.querySelectorAll('.option-btn').forEach((btn, j) => {
+    btn.onclick = null;
+    if (j === q.a) btn.classList.add('correct');
+    else if (j === i) btn.classList.add('wrong');
+  });
+  const exp = document.getElementById('explain');
+  exp.className = 'explain ' + (i===q.a?'ok':'bad');
+  exp.textContent = (i===q.a?'🎉 ممتاز! ':'💡 تذكّر: ') + q.ex;
+  exp.classList.remove('hidden');
+  document.getElementById('next-btn').classList.remove('hidden');
+}
+
+function nextQ() { qi++; renderQuestion(); }
+
+function showResult() {
+  const pct = Math.round((score/quiz.length)*100);
+  const emoji = score>=6?'🏆':score>=4?'🎯':'💪';
+  const msg = score>=6?'¡Excelente! مذهل — جاهز لليوم الثاني!':
+              score>=4?'¡Bien! جيد — راجع القواعد.':'¡Ánimo! كرّر وعد للاختبار.';
+  document.getElementById('quiz-area').innerHTML = `
+    <div style="text-align:center;padding:18px 0">
+      <div style="font-size:56px;margin-bottom:10px">${emoji}</div>
+      <h2 style="font-size:26px;color:#f0b429;margin-bottom:6px">${score} / ${quiz.length}</h2>
+      <p style="color:#68bbe3;font-size:14px;margin-bottom:18px">${msg}</p>
+      <div class="score-grid">
+        <div class="score-card"><div class="score-val" style="color:#22c55e">${score}</div><div class="score-lbl">صحيحة</div></div>
+        <div class="score-card"><div class="score-val" style="color:#ef4444">${quiz.length-score}</div><div class="score-lbl">خاطئة</div></div>
+        <div class="score-card"><div class="score-val" style="color:#f0b429">${pct}%</div><div class="score-lbl">النجاح</div></div>
+      </div>
+      <button class="next-btn" onclick="restartQuiz()">🔄 إعادة الاختبار</button>
+    </div>
+  `;
+}
+
+function restartQuiz() { qi=0; score=0; answered=false; renderQuestion(); }
+
+// ═══════════════════════════ INIT ═══════════════════════════════════════════
+buildPhrases();
+buildVocab('work');
+buildGrammar();
+buildConvScript();
+buildQuiz();
+</script>
+</body>
+</html>
+HTMLEOF
